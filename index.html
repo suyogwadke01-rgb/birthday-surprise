@@ -67,6 +67,58 @@ nav{background:#541b2bf5;border-bottom:2px solid #b08a51;color:#fff8eb;padding:1
 #scrapStatus{min-height:1.5em;font-size:.9rem;overflow-wrap:anywhere}#scrapEditor button:disabled{opacity:.5;cursor:wait}
 @media(max-width:480px){#scrapEditList{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.scrap-item{padding:7px}.scrap-item img{height:125px}.scrap-item .scrap-actions{gap:5px}.scrap-item button{flex:1 1 100%}#scrapEditor .scrap-actions>button{min-height:44px}}
 
+
+/* Secret Easter egg, scoped to the finale */
+#finale .egg-slot{display:inline-grid;place-items:center;position:relative;min-width:48px;min-height:60px}
+#secretEgg[hidden],#finale .tiny-heart[hidden]{display:none!important}
+#secretEgg{background:transparent;border:0;box-shadow:none;padding:0;min-width:44px;min-height:44px;line-height:1;font-size:2.6rem;filter:drop-shadow(0 0 8px #d3a65f);animation:eggAppear .6s ease-out both,eggDrift 2.8s .6s ease-in-out infinite}
+#secretEgg:hover{background:transparent;color:inherit}
+@keyframes eggAppear{0%{opacity:0;scale:0}75%{opacity:1;scale:1.18}100%{opacity:1;scale:1}}
+@keyframes eggDrift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-15px) rotate(8deg)}}
+.egg-puzzle{text-align:center}.egg-puzzle .egg-clues{background:#f6e7d8;border:1px solid #c5a57280;border-radius:9px;padding:12px;margin:14px auto;line-height:1.7}.egg-puzzle input{display:block;width:130px;max-width:100%;margin:14px auto;padding:10px;text-align:center;font-size:1.35rem;letter-spacing:.3em;border:1px solid #b08a51;border-radius:6px;background:#fffaf3;color:var(--deep)}.egg-puzzle .egg-profile{display:block;overflow-wrap:anywhere;padding:16px;border:1px solid #b08a51;border-radius:8px;background:#fff1e5;margin:14px auto;color:var(--deep);font-size:1.2rem}.egg-puzzle .egg-reveal{font-size:3rem;animation:eggAppear .6s ease-out both}.egg-puzzle .egg-feedback{min-height:1.5em;color:var(--deep)}
+
+
+/* Floating heart and flower treasure hunt */
+@keyframes treasureFloat{
+  0%,100%{left:var(--hunt-start);transform:translate(-50%,0) rotate(-10deg)}
+  25%{transform:translate(-50%,-5px) rotate(0deg)}
+  50%{left:var(--hunt-end);transform:translate(-50%,3px) rotate(10deg)}
+  75%{transform:translate(-50%,-5px) rotate(0deg)}
+}
+.hidden-heart.hunt-treasure{position:absolute;right:auto;top:auto;bottom:auto;left:var(--hunt-start);transform:translateX(-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;line-height:1;font-size:1.35rem;z-index:4;touch-action:manipulation;opacity:.88;background:transparent;border:0;box-shadow:none;color:#bd4563;}
+.hidden-heart.hunt-treasure.hunt-top{top:6px}
+.hidden-heart.hunt-treasure.hunt-bottom{bottom:6px}
+.hidden-heart.hunt-treasure:not(.found){animation:treasureFloat var(--hunt-speed,13s) ease-in-out infinite;animation-delay:var(--hunt-delay,0s)}
+.hidden-heart.hunt-treasure:hover,.hidden-heart.hunt-treasure:focus-visible{opacity:1;background:transparent;color:#c52d53}
+.hidden-heart.hunt-treasure:focus-visible{animation-play-state:paused}
+.night .hidden-heart.hunt-treasure{color:#f4d7a5}
+.hidden-heart.hunt-treasure.found{animation:none;opacity:.22;pointer-events:none;visibility:hidden}
+.hidden-heart.hunt-treasure.hidden-flower{font-size:1.5rem;opacity:1;filter:drop-shadow(0 1px 2px #541b2b25)}
+@media(max-width:600px){.hidden-heart.hunt-treasure{font-size:1.3rem}.hidden-heart.hunt-treasure.hidden-flower{font-size:1.4rem}}
+#secretStatus{line-height:1.8}
+.egg-puzzle .egg-question{display:block;text-align:left;margin:12px auto;color:var(--deep);font-size:1rem}
+.egg-puzzle .egg-question input{box-sizing:border-box;display:block;width:100%;max-width:100%;letter-spacing:normal;font-size:1rem;margin:6px 0 12px;text-align:left}
+.egg-puzzle .egg-question input[aria-invalid="true"]{border-color:#b83252}
+#modal{max-height:90vh;max-height:90dvh;overflow-y:auto}
+@media(prefers-reduced-motion:reduce){.hidden-heart:not(.found){animation:none}}
+
+
+/* Sealed letter, available only after the treasure puzzle. */
+.egg-puzzle .secret-envelope{display:flex;flex-direction:column;align-items:center;gap:12px;margin:20px auto;padding:12px 8px;background:transparent;border:0;box-shadow:none;color:#80394a;max-width:100%;cursor:pointer}
+.secret-envelope .envelope-art{display:block;position:relative;width:min(230px,65vw);height:145px;background:#f9dedf;border:1px solid #d6a09e;border-radius:9px;box-shadow:0 10px 25px #853a4825;isolation:isolate;animation:letterArrival .55s ease-out both}
+.envelope-art::before{content:'';position:absolute;inset:0;background:#f5c9cd;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:1;border-radius:8px}
+.envelope-art::after{content:'';position:absolute;inset:0;background:#ffe9e5;clip-path:polygon(0 0,100% 0,50% 62%);z-index:2;border-radius:8px}
+.envelope-art .wax-seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:#a74758;border:2px solid #cf7c82;color:#fff5e9;z-index:3;box-shadow:0 2px 5px #75344055;font-size:23px}
+.secret-envelope .envelope-caption{font-size:1rem;letter-spacing:.05em}.secret-envelope .envelope-recipient{font-family:Georgia,serif;font-size:1.2rem;font-style:italic}
+.egg-puzzle .secret-letter{box-sizing:border-box;max-width:100%;padding:clamp(15px,4vw,27px);margin:16px auto 4px;border:1px solid #d7b2a1;border-radius:8px;background:linear-gradient(145deg,#fffaf2,#fff0ed);box-shadow:0 8px 20px #80394a15;color:#773747;text-align:left;animation:letterArrival .55s ease-out both}
+.secret-letter .letter-ornament{text-align:center;color:#a74758;letter-spacing:.35em;font-size:1.1rem}.secret-letter .letter-greeting{font-family:Georgia,serif;font-style:italic;font-size:1.35rem;margin:12px 0}.secret-letter .letter-body{font-size:1rem;line-height:1.8;white-space:normal;margin:12px 0}.secret-letter .letter-signature{text-align:right;font-family:Georgia,serif;font-style:italic;margin:18px 0 0}.secret-letter .egg-profile{text-align:center;font-size:1.05rem;margin:14px 0;color:#80394a;line-height:1.4;text-decoration:none}.secret-letter .egg-profile:hover{text-decoration:underline}
+@keyframes letterArrival{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.secret-envelope .envelope-art,.egg-puzzle .secret-letter{animation:none}}
+
+#modal .secret-envelope{visibility:visible;opacity:1;min-height:190px;position:relative;z-index:1;}
+#modal .secret-envelope .envelope-art{animation:none;opacity:1;}
+#modal .egg-puzzle{clear:both;}
+#modal:has(.secret-envelope){width:min(86vw,440px);box-sizing:border-box;}
 </style></head><body>
 
 <div class="floating-pets" aria-hidden="true">
@@ -100,7 +152,7 @@ nav{background:#541b2bf5;border-bottom:2px solid #b08a51;color:#fff8eb;padding:1
 <section id="quiz"><p class="eyebrow">12 / Just for fun</p><h2>Memory quiz</h2><div class="paper" id="quizBox"></div></section>
 <section id="coupons"><p class="eyebrow">13 / Birthday treats</p><h2>Pick a little coupon</h2><div class="tiles" id="couponCards"></div><p style="text-align:center"><strong>Validity:</strong> No expiry date. Redeem whenever we are both free. ❤️</p></section>
 <section id="stars" class="night"><p class="eyebrow">14 / A sky of memories</p><h2>Every star holds a message</h2><div id="starField"></div><p id="starMessage" aria-live="polite">Tap a star ✨</p></section>
-<section id="finale"><p class="eyebrow">15 / One last surprise</p><h2>Here's to more happy memories.</h2><div id="finalPhoto"></div><div id="slideshow"></div><button id="slideButton" class="outline">Next memory →</button><p>Thank you for all the little moments. I hope your birthday brings you happiness, good surprises and everything you are looking forward to.</p><button id="celebrate">Celebrate! 🎉</button><div class="mascots"><span class="bear panda">🐼</span><span class="tiny-heart">♥</span><span class="bear">🐻</span></div><p id="secretStatus">Hidden hearts found: <span id="heartCount">0</span>/7</p><button id="secretGift" hidden="">Open the secret ending ✨</button></section>
+<section id="finale"><p class="eyebrow">15 / One last surprise</p><h2>Here's to more happy memories.</h2><div id="finalPhoto"></div><div id="slideshow"></div><button id="slideButton" class="outline">Next memory →</button><p>Thank you for all the little moments. I hope your birthday brings you happiness, good surprises and everything you are looking forward to.</p><button id="celebrate">Celebrate! 🎉</button><div class="mascots"><span class="bear panda">🐼</span><span class="egg-slot"><span id="finaleHeart" class="tiny-heart">♥</span><button id="secretEgg" type="button" hidden aria-label="Open the floating secret egg">🥚</button></span><span class="bear">🐻</span></div><p id="secretStatus">Total hearts found: <span id="heartCount">0</span>/7<br>Little flowers found: <span id="flowerCount">0</span>/3<br><small id="treasureTotal">Treasures found: 0/10</small></p><button id="secretGift" hidden="">Open the secret ending ✨</button></section>
 <footer>Made for Kavita • A little scrapbook of happy memories ♥</footer></main>
 <dialog id="modal"><button id="closeModal" class="close" aria-label="Close">×</button><div id="modalContent"></div></dialog><div id="confetti" aria-hidden="true"></div><script>
 // EDIT THIS FILE to personalize the website. Photo paths are case-sensitive on GitHub.
@@ -161,7 +213,86 @@ for(const item of CONTENT.bucket){let l=make('label'),c=make('input');c.type='ch
 let qi=0,score=0;function quiz(){let w=$('quizBox');w.replaceChildren();if(qi===CONTENT.quiz.length){w.append(make('h3','','You scored '+score+'/'+CONTENT.quiz.length),make('p','','Thanks for playing!'));let b=make('button','','Play again');b.onclick=()=>{qi=score=0;quiz()};w.append(b);confetti();return}let q=CONTENT.quiz[qi];w.append(make('p','','Question '+(qi+1)+' of '+CONTENT.quiz.length),make('h3','',q.q));q.options.forEach((o,i)=>{let b=make('button','outline',o);b.onclick=()=>{if(i===q.answer){score++;confetti()}w.replaceChildren(make('h3','',i===q.answer?'Correct! ✨':'The answer is '+q.options[q.answer]));let n=make('button','','Next');n.onclick=()=>{qi++;quiz()};w.append(n)};w.append(b)})}quiz();
 for(const c of CONTENT.coupons)$('couponCards').append(tile(c.icon,c.title,()=>show(c.icon+' '+c.title,c.message+'\n\nValidity: No expiry date. Redeem whenever we are both free. ❤️')));
 const positions=[[8,15],[38,8],[70,15],[19,65],[52,56],[83,68]];CONTENT.stars.forEach((msg,i)=>{let b=make('button','','✦');b.setAttribute('aria-label','Star '+(i+1));b.style.left=positions[i][0]+'%';b.style.top=positions[i][1]+'%';b.onclick=()=>{$('starMessage').textContent=msg};$('starField').append(b)});
-let hearts=0;['cake','letter','her','story','gallery','bucket','stars'].forEach((id,i)=>{let b=make('button','hidden-heart','♥');b.setAttribute('aria-label','Collect hidden heart '+(i+1));b.onclick=()=>{b.classList.add('found');b.disabled=true;$('heartCount').textContent=++hearts;if(hearts===7){$('secretGift').hidden=false;confetti()}};$(id).append(b)});$('secretGift').onclick=()=>show('The secret ending',CONTENT.secret);$('celebrate').onclick=confetti;
+let hearts=0, flowers=0;
+function updateTreasureHunt(){
+  $('heartCount').textContent=hearts;
+  $('flowerCount').textContent=flowers;
+  $('treasureTotal').textContent='Treasures found: '+(hearts+flowers)+'/10';
+  if(hearts===7 && flowers===3){$('secretGift').hidden=false;$('finaleHeart').hidden=true;$('secretEgg').hidden=false;confetti()}
+}
+function addTreasure(id,i,isFlower,from,to,lane){
+  const b=make('button','hidden-heart hunt-treasure hunt-'+lane+(isFlower?' hidden-flower':''),isFlower?['🌸','🌹','🌷'][i]:'♥');
+  b.type='button';
+  b.style.setProperty('--hunt-start',from+'%');
+  b.style.setProperty('--hunt-end',to+'%');
+  b.style.setProperty('--hunt-speed',(12+i%4*2)+'s');
+  b.style.setProperty('--hunt-delay',(-i*1.37)+'s');
+  b.setAttribute('aria-label','Collect hidden '+(isFlower?'flower ':'heart ')+(i+1));
+  b.onclick=()=>{if(b.disabled)return;b.classList.add('found');b.disabled=true;if(isFlower)flowers++;else hearts++;updateTreasureHunt()};
+  $(id).append(b);
+}
+// Ten separate treasures drift in different directions and positions throughout the page.
+[['cake',12,82,'bottom'],['letter',85,58,'top'],['her',18,76,'bottom'],['story',15,42,'top'],['gallery',88,14,'bottom'],['bucket',78,20,'bottom'],['stars',18,82,'bottom']].forEach(([id,from,to,lane],i)=>addTreasure(id,i,false,from,to,lane));
+[['openwhen',83,16,'bottom'],['jar',14,43,'top'],['coupons',22,84,'bottom']].forEach(([id,from,to,lane],i)=>addTreasure(id,i,true,from,to,lane));
+$('secretGift').onclick=()=>show('The secret ending',CONTENT.secret);$('celebrate').onclick=confetti;
+
+// This letter is a visual surprise, not private storage.
+const eggInstagram='suyog.011';
+const eggMessage="I never told you about my Instagram because I wasn't really comfortable sharing it before. I mainly created this account to discover and connect with people from the chess community. I'm not very active on Instagram, and I usually only open it when I want to upload a story. I hope you understand why I didn't share it earlier. Now that I feel comfortable, I wanted to tell you in my own little special way rather than just sending you my ID. ❤️";
+let eggSolved=false;
+function eggReveal(w){
+  w.replaceChildren(make('div','egg-reveal','🐣'),make('p','','You cracked the egg! A little letter is waiting for you.'));
+  const envelope=make('button','secret-envelope');envelope.type='button';envelope.setAttribute('aria-label','Open your secret letter');
+  const art=make('span','envelope-art');art.setAttribute('aria-hidden','true');art.append(make('span','wax-seal','♥'));
+  envelope.append(art,make('span','envelope-recipient','To Kavita, from Suyog'),make('span','envelope-caption','💌 Tap to open your letter ♡'));
+  w.append(envelope);
+  $('modal').scrollTop=0;
+  envelope.focus({preventScroll:true});
+  requestAnimationFrame(()=>{$('modal').scrollTop=0;});
+  envelope.onclick=()=>{
+    const letter=make('article','secret-letter');
+    const profile=make('a','egg-profile','My Instagram: @'+eggInstagram+' ❤️');
+    profile.href='https://www.instagram.com/'+encodeURIComponent(eggInstagram)+'/';profile.target='_blank';profile.rel='noopener noreferrer';
+    const body=make('p','letter-body',eggMessage);
+    letter.append(make('div','letter-ornament','✿ ♡ ✿'),make('h3','letter-greeting','Dear Kavita,'),profile,body,make('p','letter-signature','With love, Suyog ♡'));
+    const close=make('button','outline','Fold the letter ♡');close.type='button';close.onclick=()=>eggReveal(w);
+    w.replaceChildren(letter,close);
+    letter.setAttribute('tabindex','-1');letter.focus({preventScroll:true});$('modal').scrollTop=0;
+  };
+}
+$('secretEgg').onclick=()=>{
+  if(hearts!==7 || flowers!==3)return;
+  const w=make('div','egg-puzzle');
+  if(eggSolved){eggReveal(w);show('A little secret',w);return;}
+  const f=make('form'), clues=make('div','egg-clues');
+  const questions=[
+    ['How many letters are in my name, Suyog?','5'],
+    ['How many letters are in your name, Kavita?','6'],
+    ['Combine the first four letters of your name and the last three letters of mine. What is our cute couple name?','kaviyog']
+  ];
+  const inputs=questions.map(([question,answer],i)=>{
+    const label=make('label','egg-question','Question '+(i+1)+': '+question);
+    const input=make('input');input.type='text';input.required=true;input.inputMode=i<2?'numeric':'text';input.maxLength=i<2?2:30;input.placeholder='Your answer';input.autocomplete='off';input.spellcheck=false;
+    input.addEventListener('input',()=>input.removeAttribute('aria-invalid'));
+    label.append(input);clues.append(label);return input;
+  });
+  const submit=make('button','','Crack the egg ♡');submit.type='button';
+  const feedback=make('p','egg-feedback');feedback.setAttribute('aria-live','polite');
+  f.append(clues,submit,feedback);w.append(make('div','egg-reveal','🥚'),make('p','','Answer all three questions to unlock your surprise.'),f);
+  function checkEggAnswers(e){
+    if(e){e.preventDefault();e.stopPropagation();}
+    const correct=inputs.map((input,i)=>input.value.trim().toLowerCase().replace(/\s+/g,'')===questions[i][1]);
+    inputs.forEach((input,i)=>input.setAttribute('aria-invalid',String(!correct[i])));
+    if(correct.every(Boolean)){eggSolved=true;eggReveal(w);confetti()}
+    else {feedback.textContent='Almost there! Check the highlighted answers ♡';inputs[correct.indexOf(false)].focus()}
+  }
+  f.addEventListener('submit',checkEggAnswers);
+  submit.addEventListener('click',checkEggAnswers);
+  inputs.forEach(input=>input.addEventListener('keydown',e=>{if(e.key==='Enter')checkEggAnswers(e)}));
+  show('A secret within a secret',w);
+  $('modal').scrollTop=0;
+};
+
 
 
 // Scrapbook editor. Photos are decoded locally and converted to embedded JPEGs.
